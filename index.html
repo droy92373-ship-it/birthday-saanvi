@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Saanvi ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+  height:100vh;
+  color:white;
+}
+
+/* SLIDES */
+.slide{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.slide.active{display:flex}
+
+/* CARD */
+.card{
+  max-width:390px;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(20px);
+  border-radius:26px;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 35px 80px rgba(0,0,0,.6);
+}
+
+/* BACKGROUNDS */
+.bg1{background:radial-gradient(circle,#ffd1dc,#ff6f91)}
+.bg2{background:radial-gradient(circle,#1a2a6c,#b21f1f,#fdbb2d)}
+.bg3{background:linear-gradient(135deg,#42275a,#734b6d)}
+.bg4{background:radial-gradient(circle,#141E30,#243B55)}
+
+/* BUTTON */
+button{
+  margin-top:18px;
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ffd194,#ff9472);
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  z-index:5;
+}
+
+/* CAKE */
+.cake-wrap{
+  position:relative;
+  width:260px;
+  margin:25px auto;
+}
+.cake-wrap img{
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 15px 35px rgba(0,0,0,.5);
+}
+
+/* CANDLES */
+.candle{
+  position:absolute;
+  top:15px;
+  width:10px;
+  height:42px;
+  background:linear-gradient(#fff,#ffb6c1);
+  border-radius:5px;
+  box-shadow:0 0 6px rgba(255,255,255,.9);
+}
+.flame{
+  position:absolute;
+  top:-16px;
+  left:-1px;
+  width:12px;
+  height:18px;
+  background:radial-gradient(circle,#ffd700,#ff4500);
+  border-radius:50%;
+  animation:flicker .6s infinite;
+}
+@keyframes flicker{
+  50%{transform:scale(.85)}
+}
+
+/* FIREWORKS */
+canvas{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+/* CALENDAR */
+.calendar{
+  background:white;
+  color:#333;
+  padding:22px;
+  border-radius:18px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<audio id="music" loop>
+  <source src="merfect.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+
+<!-- SLIDE 1 -->
+<div class="slide bg1 active">
+  <div class="card">
+    <h2>A Letter from Debraj 💌</h2><br>
+    <p>
+      Dear Saanvi,<br><br>
+      This isn’t just a birthday wish.<br>
+      It’s a quiet reminder that today exists<br>
+      because someone truly special was born.<br><br>
+      I hope this day treats you gently.
+    </p>
+    <button onclick="next()">Next ✨</button>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide bg2">
+  <div class="card">
+    <h2>Make a Wish 🎂</h2>
+
+    <div class="cake-wrap">
+      <img src="pastry.png" alt="Princess Cake">
+
+      <div class="candle" style="left:70px"><div class="flame"></div></div>
+      <div class="candle" style="left:120px"><div class="flame"></div></div>
+      <div class="candle" style="left:170px"><div class="flame"></div></div>
+    </div>
+
+    <button onclick="blow()">Blow the Candles 💨</button>
+    <h3 id="wish" style="display:none;margin-top:15px">
+      Happy Birthday Saanvi 👑✨
+    </h3>
+
+    <button onclick="next()">Next ✨</button>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide bg3">
+  <div class="card">
+    <h2>A Special Message for You 🌙</h2><br>
+    <p style="font-size:14px;line-height:1.7">
+      Today is a special day because it is the birth day of someone very special of mine.
+      The day you were born, the world probably didn’t realize it yet,
+      but it quietly got a little brighter.<br><br>
+
+      You grew up collecting tiny moments, smiles, and stories,
+      turning into someone effortlessly warm.
+      Somewhere along the way, your laugh learned how to travel,
+      and now it reaches people without trying.<br><br>
+
+      Then one normal day, you walked into my timeline,
+      and somehow made it feel lighter than before.<br><br>
+
+      I’m kind of glad the world brought you here…
+      and even gladder I noticed.
+    </p>
+    <button onclick="next()">Next ✨</button>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide bg4">
+  <div class="card">
+    <div class="calendar">
+      <h3>The Universe Got a Princess 👑</h3>
+      <p>on this day before ✨</p><br>
+      <strong>6575 days</strong><br>
+      <strong>157800 hours</strong>
+    </div>
+  </div>
+</div>
+
+<script>
+let slides=document.querySelectorAll('.slide');
+let index=0;
+let playing=false;
+
+function next(){
+  slides[index].classList.remove('active');
+  index++;
+  slides[index].classList.add('active');
+}
+
+function toggleMusic(){
+  const m=document.getElementById('music');
+  if(!playing){m.play();playing=true;}
+  else{m.pause();playing=false;}
+}
+
+function blow(){
+  document.querySelectorAll('.flame').forEach(f=>f.style.display='none');
+  document.getElementById('wish').style.display='block';
+  fireworks();
+}
+
+/* REAL FIRECRACKERS */
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+function fireworks(){
+  let parts=[];
+  for(let i=0;i<160;i++){
+    parts.push({
+      x:canvas.width/2,
+      y:canvas.height/2,
+      vx:(Math.random()-0.5)*9,
+      vy:(Math.random()-0.5)*9,
+      life:100
+    });
+  }
+  function anim(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    parts.forEach(p=>{
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.life--;
+      ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,3,0,Math.PI*2);
+      ctx.fill();
+    });
+    parts=parts.filter(p=>p.life>0);
+    if(parts.length>0) requestAnimationFrame(anim);
+  }
+  anim();
+}
+</script>
+
+</body>
+</html>
